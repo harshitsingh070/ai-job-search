@@ -10,8 +10,8 @@ assessment if one is taken. -->
 
 ## Overview
 Harshit's behavioral pattern, inferred from his project history and open-source contributions, is
-**self-directed builder with strong debugging persistence**. Evidence: 4 merged Apache Wayang PRs
-(including a root-cause hunt through an unfamiliar large-scale codebase), three self-built projects
+**self-directed builder with strong debugging persistence**. Evidence: 5 merged Apache Wayang PRs
+(including a root-cause hunt through an unfamiliar large-scale codebase), four self-built projects
 with one live in production, all achieved while a full-time student.
 
 ## Strongest Behaviors

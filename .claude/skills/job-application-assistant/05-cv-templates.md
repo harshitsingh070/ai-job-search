@@ -137,13 +137,13 @@ When the role sits outside your home domain, **lead with the domain-transfer arg
 **Create 2-3 profile statement templates for your main role types:**
 
 **For software engineering intern / backend (Java, Spring Boot) roles:**
-> Final-year B.Tech IT student (graduating 2027) with 4 merged pull requests in Apache Wayang, a distributed data-processing framework at the Apache Software Foundation, and self-built production systems in Java/Spring Boot and Python. Strongest in backend engineering: REST API design, PostgreSQL schema work, JWT auth, and debugging complex codebases, with 450+ DSA problems solved across LeetCode and GeeksforGeeks.
+> Final-year B.Tech IT student (graduating 2027) with 5 merged pull requests in Apache Wayang, a distributed data-processing framework at the Apache Software Foundation, and self-built production systems in Java/Spring Boot and Python. Strongest in backend engineering: REST API design, PostgreSQL schema work, JWT auth, and debugging complex codebases, with 450+ DSA problems solved across LeetCode and GeeksforGeeks.
 
 **For full-stack / AI-integrated product roles:**
 > Final-year B.Tech IT student (graduating 2027) who builds AI-integrated products end to end: a multi-tier ATS matching platform (Spring Boot + FastAPI + React + PostgreSQL/pgvector) with embedding-based matching and LLM-generated explanations, and a live gamified productivity app. Comfortable across REST APIs, React UIs, PostgreSQL, Docker, and LLM/RAG integration, with merged open-source contributions to Apache Wayang.
 
 **For general software development intern roles:**
-> Final-year B.Tech IT student (graduating 2027) with proven ownership of real codebases: 4 merged Apache Wayang PRs (including root-causing a non-deterministic JVM crash), plus three self-built projects, one live. Solid fundamentals in Java, Python, DSA (450+ problems), SQL, and Git-based collaboration through full code-review processes.
+> Final-year B.Tech IT student (graduating 2027) with proven ownership of real codebases: 5 merged Apache Wayang PRs (including root-causing a non-deterministic JVM crash), plus four self-built projects, one live. Solid fundamentals in Java, Python, DSA (450+ problems), SQL, and Git-based collaboration through full code-review processes.
 
 Statements labeled *[Used for: <company>_<role>]* were extracted from archived application drafts by `/setup` Path A. They are **phrasing references, never fact sources**: when drafting from one, every factual claim still comes from `01-candidate-profile.md` - a past tailored draft does not vouch for its own accuracy.
 

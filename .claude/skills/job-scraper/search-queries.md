@@ -8,6 +8,8 @@
 
 The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
 
+**No CLI available:** Naukri returns `406 recaptcha required` to non-browser clients (Akamai bot protection) and its robots.txt blocks AI crawler user agents, so it stays on the WebSearch fallback.
+
 **Language scope:** Harshit works in Hindi (native) and English (professional working proficiency). Indian tech postings are written in English, so every query below is in English; the Languages table still governs the Language Gate for postings that require a language as a job condition (see `04-job-evaluation.md`).
 
 ## Search Sites
@@ -16,8 +18,11 @@ Primary:
 - **Internshala** - India's largest internship board (`site:internshala.com`)
 - **LinkedIn Jobs** - `site:linkedin.com/jobs`; also covered by the `linkedin-search` CLI
 - **Naukri** - `site:naukri.com` (fresher and entry-level roles)
-- **Wellfound** - `site:wellfound.com` (startup roles, remote-friendly)
+- **Wellfound** - `site:wellfound.com` (startup roles, remote-friendly); also covered by the `wellfound-search` CLI
+- **Google Careers** - `site:google.com/about/careers` (Google's own openings); also covered by the `google-careers-search` CLI
 - **freehire.me** - aggregator across ~50 ATS platforms; covered by the `freehire-search` CLI
+- **Greenhouse** - `site:boards.greenhouse.io` / `site:job-boards.greenhouse.io` (per-company boards); also covered by the `greenhouse-search` CLI
+- **Workday** - `site:myworkdayjobs.com` (per-company careers portals); also covered by the `workday-search` CLI
 
 Secondary (company career pages via Google):
 - Direct Google searches with `site:` filters for known target companies
@@ -26,11 +31,14 @@ Secondary (company career pages via Google):
 
 Queries are grouped by priority. Combine each query with location terms (remote / India / specific cities) where the site supports it.
 
+**Scope (hard):** zero professional experience, final-year student graduating 2027. Every query targets **internships, trainee/graduate programs, or campus hires only**. Never search full-time titles such as "associate software engineer", "junior developer", "software developer fresher", or "engineer 0-2 years": postings that surface anyway fail the Career Stage Gate in `04-job-evaluation.md` and are not presented.
+
 **Organize by function, not job title.** The same underlying work carries different titles across companies (a "Software Engineer Intern" at one employer may be posted as "SDE Intern", "Software Developer Intern", or "Backend Intern" at another).
 
-### Priority 1: Software Engineering Internships (primary direction)
+### Priority 1: Software Engineering Internships & Trainee Programs (primary direction)
 
-These match the strongest and most desired direction: SWE/SDE internships.
+These match the strongest and most desired direction: SWE/SDE internships and
+graduate/trainee intake programs.
 
 ```
 site:internshala.com "software developer intern" remote
@@ -38,6 +46,17 @@ site:internshala.com "software engineer intern"
 site:linkedin.com/jobs "software engineer intern" India remote
 site:linkedin.com/jobs "SDE intern" India
 site:naukri.com "software engineer intern" India
+site:google.com/about/careers "software engineer" intern India
+site:internshala.com "graduate engineer trainee" remote
+site:internshala.com "trainee software engineer" India
+site:linkedin.com/jobs "graduate engineer trainee" India
+site:linkedin.com/jobs "trainee software engineer" India
+site:naukri.com "trainee" "software engineer" fresher India
+site:linkedin.com/jobs "software trainee" Java India
+site:linkedin.com/jobs "graduate software engineer" India
+site:linkedin.com/jobs "campus hire" software India
+site:linkedin.com/jobs "apprentice" software India
+site:internshala.com "campus placement" software India
 ```
 
 ### Priority 2: Backend Engineering (Java, Spring Boot, Python)
@@ -46,10 +65,11 @@ Entry-level and internship roles matching the core stack.
 
 ```
 site:internshala.com "backend developer intern" remote
-site:linkedin.com/jobs "Java developer" fresher India
-site:linkedin.com/jobs "Spring Boot developer" intern India
+site:linkedin.com/jobs "Java developer intern" India
+site:linkedin.com/jobs "Spring Boot developer intern" India
 site:linkedin.com/jobs "Python developer intern" India remote
-site:naukri.com "Java developer" "0-1 years" India
+site:internshala.com "backend developer trainee" India
+site:linkedin.com/jobs "software engineer trainee" Java India
 ```
 
 ### Priority 3: Full-Stack / React
@@ -60,27 +80,52 @@ Adjacent roles the profile supports (Spring Boot + React + PostgreSQL).
 site:internshala.com "full stack developer intern" remote
 site:linkedin.com/jobs "full stack developer intern" India
 site:wellfound.com "full stack" intern India remote
+site:internshala.com "frontend developer intern" react remote
+site:linkedin.com/jobs "frontend intern" react India
 ```
 
-### Priority 4: AI-Integrated Software (broader net)
+### ATS boards (Greenhouse / Workday fallback)
 
-Wider net for general technical roles combining backend + AI/LLM work.
+Both boards are per-company, so these `site:` queries are the fallback when their CLIs
+are unavailable. Use the CLI first; it searches the verified company watchlist directly.
+
+```
+site:boards.greenhouse.io "software engineer intern" India
+site:job-boards.greenhouse.io "backend intern" India
+site:myworkdayjobs.com "software engineer intern" India
+site:myworkdayjobs.com "trainee" India
+site:myworkdayjobs.com "graduate engineer trainee" India
+```
+
+### Priority 4: AI-Integrated Software & AI Trainee (broader net)
+
+Wider net for general technical roles combining backend + AI/LLM work, including
+AI trainee and graduate AI programs.
 
 ```
 site:internshala.com "AI intern" python remote
 site:linkedin.com/jobs "AI engineer intern" India remote
 site:linkedin.com/jobs "software intern" LLM India
 site:wellfound.com "AI" intern remote India
+site:internshala.com "AI trainee" remote
+site:linkedin.com/jobs "AI trainee" India
+site:linkedin.com/jobs "graduate trainee" "artificial intelligence" India
+site:linkedin.com/jobs "GenAI" intern India
+site:wellfound.com "AI trainee" remote
+site:linkedin.com/jobs "AI intern" India
+site:linkedin.com/jobs "LLM intern" India
+site:internshala.com "machine learning intern" python remote
+site:internshala.com "machine learning trainee" India
 ```
 
 ## Location Filter
 
 When evaluating results, verify the job location:
-- **Remote (India)**: ideal - primary target
+- **Remote (work from anywhere, including outside India)**: ideal - primary target
 - **Delhi NCR** (Noida, Greater Noida, Delhi, Gurugram): ideal - home region
-- **Bengaluru, Hyderabad, Pune, Chennai, Mumbai**: acceptable (relocation possible; location is flexible)
-- **Outside India**: skip unless remote-worldwide
-- No "too far" tier - location is flexible
+- **Bengaluru, Hyderabad, Pune, Chennai, Mumbai**: acceptable (relocation within India possible)
+- **Onsite/hybrid outside India**: skip (onsite/hybrid is India-only; remote roles from anywhere are fine)
+- No "too far" tier within India - relocation is acceptable
 
 ## Language Filter
 

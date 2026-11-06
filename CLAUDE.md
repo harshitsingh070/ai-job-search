@@ -12,7 +12,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Identity
 - **Name:** Harshit Singh
-- **Location:** Greater Noida, India (location flexible - remote preferred; NCR onsite/hybrid and relocation within India acceptable)
+- **Location:** Greater Noida, India (remote roles accepted from anywhere worldwide; onsite/hybrid roles only within India - NCR preferred, relocation elsewhere in India acceptable)
 - **Languages:**
   | Language | Level |
   |----------|-------|
@@ -25,26 +25,27 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
   04-job-evaluation.md's Language Gate. -->
 - **CV language:** English
 
-- **Status:** Final-year B.Tech Information Technology student (graduating 2027). Seeking internships and entry-level software engineering roles.
+- **Status:** Final-year B.Tech Information Technology student (graduating 2027, zero professional experience). Seeking **internships, trainee/graduate programs, and campus-hire roles only**.
 - **LinkedIn headline:** "Final-Year B.Tech IT Student | Java & Spring Boot Backend Developer | AI-Integrated Projects" <!-- editable - update to taste -->
 
 ### Education
 <!-- List your degrees, most recent first -->
 - **B.Tech in Information Technology** (2023-2027, in progress - expected 2027) - Dronacharya Group of Institutions, Greater Noida, India
-  - CGPA: 7.21
+  - CGPA: 7.2
   - Topics: Data structures and algorithms, OOP, DBMS, operating systems
 - **Class XII (CBSE), 80%** (2023) - Saraswati V Mandir Vivekanand Nagar, Sultanpur, Uttar Pradesh
 
 ### Professional Experience
 <!-- List your roles, most recent first -->
-- **Open Source Contributor** (Mar 2026 - Present) - **Apache Wayang, Apache Software Foundation** (Remote)
-  - 4 merged pull requests in a distributed data-processing framework: fixed empty-list handling in `JavaReduceByOperator` (PR #837); restored the JDBC connection lifecycle in `GenericJdbcExecutor` after diagnosing a null-connection bug, adding 4 regression tests (PR #809); root-caused and fixed a non-deterministic JVM native-memory crash in `TensorflowModelTest` (PR #781); authored JDBC driver documentation (PR #722)
+- **Open Source Contributor** - **Apache Wayang, Apache Software Foundation** (Remote)
+  - 5 merged pull requests in a distributed data-processing framework (plus 1 merged website docs PR): fixed empty-list handling in `JavaReduceByOperator` (PR #837); restored the JDBC connection lifecycle in `GenericJdbcExecutor` after diagnosing a null-connection bug, adding 4 regression tests (PR #809); root-caused and fixed a non-deterministic JVM native-memory crash in `TensorflowModelTest` (PR #781); authored JDBC driver documentation (PR #722); replaced Incubator-era references across code and release scripts (PR #845), with a companion website PR #132
   - All changes passed full CI and maintainer code review
 
 - **Independent Projects** (see `01-candidate-profile.md` for detail)
   - **MatchIQ**: AI-native ATS platform (Spring Boot + FastAPI + React + PostgreSQL/pgvector, LLM/RAG matching)
-  - **Discipify**: live full-stack productivity app (Spring Boot + React, [live](https://focusforge-frontend.vercel.app/))
-  - **Synthetic Media Detector**: ML inference + Spring Boot + Docker microservices
+   - **Discipify**: live full-stack productivity app (Spring Boot + React, [live](https://focusforge-frontend.vercel.app/))
+   - **GhoomLo**: budget-first travel planner (Spring Boot + React + SerpApi + Groq; concurrent search orchestration, rate limiting, 23 tests)
+   - **Synthetic Media Detector**: ML inference + Spring Boot + Docker microservices
 
 ### Technical Skills
 - **Primary:** Java (Spring Boot, Spring Security), Python (FastAPI), REST API design, PostgreSQL, DSA fundamentals
@@ -71,7 +72,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Behavioral Profile
 <!-- Inferred from CV/project evidence - no formal assessment (PI, DISC, Myers-Briggs) yet. Review 02-behavioral-profile.md. -->
-- **Self-directed builder** - shipped 3 projects (one live) and 4 merged OSS PRs while a full-time student
+- **Self-directed builder** - shipped 4 projects (one live) and 5 merged OSS PRs while a full-time student
 - **Debugging persistence** - root-caused a non-deterministic JVM crash in an unfamiliar large codebase
 - **Strengths:** ownership, shipping real systems, written async collaboration through code review
 - **Growth areas:** no industry team experience yet (frame as "already working like a professional engineer")
@@ -84,13 +85,14 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Target Sectors
 <!-- Industries and companies you're targeting; inferred - edit freely -->
-- Software product companies and SaaS startups (India, remote-friendly): any hiring interns / junior backend or full-stack engineers
+- Software product companies and SaaS startups (India onsite/hybrid, or remote worldwide): any hiring interns, trainees, or graduate/campus engineers
 - Teams using Java/Python backends with AI-integrated products
 
 ### Deal-breakers
 <!-- Hard constraints on job search. Language requirements are handled separately and
 automatically from your Languages table above - don't duplicate them here. -->
-- None recorded yet (location flexible; no fixed stipend expectation). Update as they emerge - e.g. unpaid training-only programs with no real code ownership.
+- Onsite or hybrid roles located outside India (remote roles are fine from anywhere). No fixed stipend expectation. Update as others emerge - e.g. unpaid training-only programs with no real code ownership.
+- **Any role that is not an internship, trainee/graduate program, or campus hire.** Zero professional experience, so full-time roles that expect work history (including "Associate" or "Junior" roles with no fresher/campus framing) are out of scope.
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

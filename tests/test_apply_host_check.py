@@ -77,6 +77,16 @@ def discover_installed_portal_hosts() -> set[str]:
 
 INSTALLED_PORTAL_HOSTS = discover_installed_portal_hosts()
 
+
+def covered_by_installed_portal(host: str) -> bool:
+    """True when an installed portal owns `host` (exact or subdomain).
+
+    The classifier checks installed portals before the ATS apexes (#497), so a
+    portal CLI that queries an ATS host makes that ATS's subdomains resolve to
+    the CLI rather than the generic apex tier.
+    """
+    return any(host == portal or host.endswith(f".{portal}") for portal in INSTALLED_PORTAL_HOSTS)
+
 KNOWN_ATS_APEXES = {
     "greenhouse.io",
     "lever.co",
@@ -220,7 +230,8 @@ class ApplyHostVerificationSpecTests(unittest.TestCase):
         ]
         for url in urls:
             tier, host = classify_posting_host(url)
-            self.assertEqual(tier, "official_ats", f"{url} should classify as official_ats, got {tier}")
+            expected = "installed_portal" if covered_by_installed_portal(host) else "official_ats"
+            self.assertEqual(tier, expected, f"{url} should classify as {expected}, got {tier}")
 
     def test_classifier_identifies_installed_portal_hosts(self):
         # A regional subdomain and the bare apex must both pass for every portal;

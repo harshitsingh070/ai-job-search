@@ -64,6 +64,16 @@ Keep answers to 1-2 minutes. Be specific. End with what you learned or would do 
 - Action:
 - Result:
 
+### GhoomLo - concurrent search orchestration and guardrails (design, reliability)
+**Source:** CV - GhoomLo project
+**What happened:** Built a travel planner that runs 4 SerpApi searches concurrently, evaluates budget modes, generates itineraries with a greedy nearest-neighbor + Haversine engine, and protects the API layer with rate limiting, 6-hour failure backoff, and prompt-injection filtering, covered by 23 automated tests.
+**Why it matters:** concurrency/performance questions, API reliability and failure handling, testing discipline.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:
+
 ### 450+ DSA problems solved (consistency, fundamentals)
 **Source:** CV - achievements
 **What happened:** Solved 450+ problems (200+ Medium, 70+ Hard) across LeetCode and GeeksforGeeks while studying full-time.

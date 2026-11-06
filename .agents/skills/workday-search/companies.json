@@ -1,0 +1,20 @@
+{
+  "companies": [
+    { "name": "Maersk", "tenant": "maersk", "wd": "wd3", "site": "Maersk_Manual", "market": "India" },
+    { "name": "Hitachi", "tenant": "hitachi", "wd": "wd1", "site": "hitachi", "market": "India" },
+    { "name": "NVIDIA", "tenant": "nvidia", "wd": "wd5", "site": "NVIDIAExternalCareerSite", "market": "India" },
+    { "name": "Cisco", "tenant": "cisco", "wd": "wd5", "site": "Cisco_Careers", "market": "India" },
+    { "name": "Adobe", "tenant": "adobe", "wd": "wd5", "site": "external_experienced", "market": "India" },
+    { "name": "Salesforce", "tenant": "salesforce", "wd": "wd12", "site": "External_Career_Site", "market": "India" },
+    { "name": "Target", "tenant": "target", "wd": "wd5", "site": "targetcareers", "market": "India" },
+    { "name": "Visa", "tenant": "visa", "wd": "wd5", "site": "Visa", "market": "India" },
+    { "name": "Intel", "tenant": "intel", "wd": "wd1", "site": "External", "market": "India" },
+    { "name": "PayPal", "tenant": "paypal", "wd": "wd1", "site": "jobs", "market": "India" },
+    { "name": "HPE", "tenant": "hpe", "wd": "wd5", "site": "JobsAtHPE", "market": "India" },
+    { "name": "Micron", "tenant": "micron", "wd": "wd1", "site": "External", "market": "India" },
+    { "name": "Workday", "tenant": "workday", "wd": "wd5", "site": "Workday", "market": "India" },
+    { "name": "Mastercard", "tenant": "mastercard", "wd": "wd1", "site": "CorporateCareers", "market": "India" },
+    { "name": "Citi", "tenant": "citi", "wd": "wd5", "site": "2", "market": "India" },
+    { "name": "Pfizer", "tenant": "pfizer", "wd": "wd1", "site": "PfizerCareers", "market": "India" }
+  ]
+}

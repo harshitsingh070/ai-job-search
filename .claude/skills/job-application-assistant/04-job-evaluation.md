@@ -10,7 +10,7 @@ framework_version: 1.2.7
 
 If the candidate is not a citizen or permanent resident of the country they are applying in, run this first. It is a hard filter, not a scoring dimension, and it is separate from work-permit *timing*: timing asks "can they work the required hours yet?", eligibility asks "are they permitted to hold this job at all?". A candidate can pass timing and still be categorically excluded.
 
-**Profile note (Harshit):** Indian citizen applying within India - this gate passes by default for Indian postings and activates only for postings abroad.
+**Profile note (Harshit):** Indian citizen. Remote roles are accepted from anywhere worldwide; onsite/hybrid roles are India-only. This gate therefore activates for onsite/hybrid postings abroad, and for any remote posting that names a citizenship, residency, or work-authorization requirement.
 
 Read the posting's eligibility / work rights / "who can apply" section **verbatim** and classify:
 
@@ -31,6 +31,23 @@ Read the posting's eligibility / work rights / "who can apply" section **verbati
 If the candidate's permit also constrains *hours* or *start date* (a student visa with a term-time cap, a permit that begins on graduation), record that as a second gate under this section during `/setup`, with the specific dates. Do not merge it with the eligibility question above — they fail for different reasons and need different answers.
 
 A role that fails this gate is not scored and not drafted. Everything below applies only to roles that pass it.
+
+## Career Stage Gate — run before scoring
+
+**Profile note (Harshit):** final-year B.Tech IT student, graduating 2027, **zero professional experience**. Only internships, trainee/graduate programs, and campus hires are in scope. Projects, open-source contributions, and coursework never count as professional experience for this gate.
+
+Classify the posting's role type and stated experience before scoring:
+
+| Posting wording | Verdict |
+|---|---|
+| Internship / intern / co-op / summer analyst / industrial training | **PASS** |
+| Trainee, graduate program, graduate engineer trainee, apprentice, campus hire, "freshers welcome", "0-1 years" | **PASS** |
+| Full-time role titled Associate/Junior with **no** fresher, graduate, or campus framing | **FAIL — hard stop.** Zero experience; not eligible under this profile. |
+| Requires **1+ years** of professional experience, or "experienced hire" / "lateral" | **FAIL — hard stop.** Quote the requirement line. |
+| Senior, Staff, Lead, Principal, Manager, Director, Architect, or consultant-level title | **FAIL — hard stop.** |
+| Silent on experience but the responsibilities clearly assume prior industry work (production ownership, on-call, team leadership) | **FLAG, then proceed only if the user confirms** — report the ambiguity instead of scoring it as a clean fit. |
+
+Report a career-stage failure to the user rather than silently dropping the role, and say which line disqualified it. A role that fails this gate is not scored, not drafted, and not presented as an application target.
 
 ## Language Gate — run before scoring
 
@@ -93,9 +110,10 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
-- Remote with occasional office: PASS
-- Remote: PASS (primary target). Delhi-NCR onsite/hybrid: PASS. Relocation within India: PASS (location is flexible - relocation is not a deal-breaker)
+- Remote (work from anywhere, including outside India): PASS (primary target)
+- Remote with occasional office: PASS when any office requirement is in India; if it requires presence outside India, treat it as onsite abroad (FAIL)
+- Delhi-NCR onsite/hybrid: PASS. Onsite/hybrid elsewhere in India: PASS (relocation within India is not a deal-breaker)
+- Onsite/hybrid outside India: FAIL (hard stop - onsite/hybrid roles must be India-based)
 - Frequent international travel: FLAG (discuss with user)
 
 ### 5. Career Alignment & Motivation (0-100)
@@ -120,7 +138,7 @@ Does this role advance career goals and contain tasks that energize?
 
 **Life situation alignment:** Consider personal constraints:
 - **Security**: final-year student entering the job market; internship-to-full-time conversion (PPO) is a plus, not a requirement; no fixed stipend baseline
-- **Flexibility**: available full-time; location flexible (remote preferred, NCR or relocation acceptable)
+- **Flexibility**: available full-time; remote roles accepted worldwide; onsite/hybrid only within India (NCR preferred, relocation elsewhere in India acceptable)
 - **Professional development**: mentorship, code review, and production-system exposure are the top priorities
 
 ### 6. Salary Benchmark (Optional)

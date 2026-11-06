@@ -1,0 +1,24 @@
+{
+  "companies": [
+    { "token": "groww", "name": "Groww", "market": "India" },
+    { "token": "druva", "name": "Druva", "market": "India" },
+    { "token": "coinbase", "name": "Coinbase", "market": "Remote - India" },
+    { "token": "stripe", "name": "Stripe", "market": "India" },
+    { "token": "gitlab", "name": "GitLab", "market": "Remote - India" },
+    { "token": "datadog", "name": "Datadog", "market": "India" },
+    { "token": "elastic", "name": "Elastic", "market": "India" },
+    { "token": "twilio", "name": "Twilio", "market": "India" },
+    { "token": "five9", "name": "Five9", "market": "India" },
+    { "token": "sumologic", "name": "Sumo Logic", "market": "India" },
+    { "token": "figma", "name": "Figma", "market": "India" },
+    { "token": "vercel", "name": "Vercel", "market": "India" },
+    { "token": "mongodb", "name": "MongoDB", "market": "India" },
+    { "token": "rubrik", "name": "Rubrik", "market": "India" },
+    { "token": "zenoti", "name": "Zenoti", "market": "India" },
+    { "token": "highradius", "name": "HighRadius", "market": "India" },
+    { "token": "databricks", "name": "Databricks", "market": "India" },
+    { "token": "okta", "name": "Okta", "market": "India" },
+    { "token": "zscaler", "name": "Zscaler", "market": "India" },
+    { "token": "thoughtworks", "name": "Thoughtworks", "market": "India" }
+  ]
+}
