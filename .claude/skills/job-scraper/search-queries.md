@@ -31,7 +31,13 @@ Secondary (company career pages via Google):
 
 Queries are grouped by priority. Combine each query with location terms (remote / India / specific cities) where the site supports it.
 
+<<<<<<< HEAD
 **Scope (hard):** zero professional experience, final-year student graduating 2027. Every query targets **internships, trainee/graduate programs, or campus hires only**. Never search full-time titles such as "associate software engineer", "junior developer", "software developer fresher", or "engineer 0-2 years": postings that surface anyway fail the Career Stage Gate in `04-job-evaluation.md` and are not presented.
+=======
+Each priority has two kinds of block. **Plain terms** blocks are what the portal CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:` prefix, and no location (the CLI's location flag, or the city in `--query` where that portal's SKILL.md says so, carries it). Quote a multi-word phrase only if the portal's `Query syntax:` line says quoting is honoured. **WebSearch-only** blocks are Google syntax (`site:`, quotes, `OR`) for the fallback path and are never passed to a CLI.
+
+**Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
+>>>>>>> upstream/master
 
 **Organize by function, not job title.** The same underlying work carries different titles across companies (a "Software Engineer Intern" at one employer may be posted as "SDE Intern", "Software Developer Intern", or "Backend Intern" at another).
 
@@ -39,6 +45,16 @@ Queries are grouped by priority. Combine each query with location terms (remote 
 
 These match the strongest and most desired direction: SWE/SDE internships and
 graduate/trainee intake programs.
+
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_PRIMARY_JOB_TITLE_1]
+[YOUR_PRIMARY_JOB_TITLE_2]
+[YOUR_KEY_SKILL]
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:internshala.com "software developer intern" remote
@@ -63,6 +79,15 @@ site:internshala.com "campus placement" software India
 
 Entry-level and internship roles matching the core stack.
 
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_DOMAIN_KEYWORD_1]
+[YOUR_DOMAIN_KEYWORD_2]
+```
+
+#### WebSearch-only (`site:` fallback)
+
 ```
 site:internshala.com "backend developer intern" remote
 site:linkedin.com/jobs "Java developer intern" India
@@ -76,6 +101,15 @@ site:linkedin.com/jobs "software engineer trainee" Java India
 
 Adjacent roles the profile supports (Spring Boot + React + PostgreSQL).
 
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_ADJACENT_TITLE_1]
+[YOUR_ADJACENT_TITLE_2]
+```
+
+#### WebSearch-only (`site:` fallback)
+
 ```
 site:internshala.com "full stack developer intern" remote
 site:linkedin.com/jobs "full stack developer intern" India
@@ -88,6 +122,15 @@ site:linkedin.com/jobs "frontend intern" react India
 
 Both boards are per-company, so these `site:` queries are the fallback when their CLIs
 are unavailable. Use the CLI first; it searches the verified company watchlist directly.
+
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_KEY_SKILL] developer
+technical consultant
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:boards.greenhouse.io "software engineer intern" India
@@ -133,7 +176,7 @@ Your working languages and levels are in CLAUDE.md's Languages table. When filte
 
 ## Date Filter
 
-Only include jobs posted within the last 14 days, or with an application deadline that has not yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
+Only include jobs posted within the last 14 days, matching `/scrape` Step 1b.3: use a supported recency filter or filter the returned publication dates client-side. A future application deadline does not bypass this discovery window; `/rank` handles deadline expiry and urgency separately after discovery. If a posting date cannot be determined, include it but flag as "date unknown".
 
 ## Adapting Queries
 
