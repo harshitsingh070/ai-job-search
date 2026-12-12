@@ -10,6 +10,10 @@ Structure answers as: **Situation** (context), **Task** (your responsibility), *
 
 Keep answers to 1-2 minutes. Be specific. End with what you learned or would do differently.
 
+## Ready-Made STAR Examples
+
+<!-- Run /setup to populate STAR examples from your actual experience -->
+
 ## STAR Candidates (Complete Manually)
 
 <!-- Added by /setup from CV and project evidence. Fill in situation/task/action/result before using them in interviews. -->

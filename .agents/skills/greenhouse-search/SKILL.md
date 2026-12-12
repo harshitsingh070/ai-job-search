@@ -40,6 +40,8 @@ No authentication, no API key, and **zero runtime dependencies** — it runs wit
 bun run .agents/skills/greenhouse-search/cli/src/cli.ts search --query "<role>" [flags]
 ```
 
+Query syntax: no phrase quoting or OR; every whitespace-separated word must appear in the job title (client-side, case-insensitive).
+
 Key flags:
 - `--query <text>` / `-q <text>` — **required.** Title keywords. Greenhouse's API has
   no search parameter, so matching is client-side on the title: every word must appear

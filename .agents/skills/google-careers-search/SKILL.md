@@ -38,6 +38,8 @@ board). No authentication, **zero runtime dependencies** — runs with just `bun
 bun run .agents/skills/google-careers-search/cli/src/cli.ts search --query "<role>" [flags]
 ```
 
+Query syntax: passed verbatim to Google's search `q` parameter; no CLI-side phrase or OR parsing, so Google's own quoting rules apply.
+
 Flags:
 - `--query <text>` / `-q <text>` — **required.** Keywords, e.g. `"software engineer"`.
 - `--location <text>` / `-l <text>` — location filter, e.g. `"India"`, `"Bengaluru"`,

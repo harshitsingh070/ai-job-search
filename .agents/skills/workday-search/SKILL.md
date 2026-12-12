@@ -43,6 +43,8 @@ No authentication, no API key, and **zero runtime dependencies** — it runs wit
 bun run .agents/skills/workday-search/cli/src/cli.ts search --query "<role>" [flags]
 ```
 
+Query syntax: passed verbatim as Workday's `searchText`; no CLI-side phrase or OR parsing, so the site's own search rules apply.
+
 Key flags:
 - `--query <text>` / `-q <text>` — **required.** Passed to the site's own search
   (matches title and description), so results can include adjacent roles.

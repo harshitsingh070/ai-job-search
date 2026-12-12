@@ -1,155 +1,197 @@
-\documentclass[a4paper,11pt]{article}
+%% Example CV - [YOUR_NAME]
+%% Comprehensive overview of all competencies, experience, and achievements.
+%% Use as a master reference when tailoring role-specific CVs.
+%%
+%% SETUP: Run /setup to populate this with your actual information.
+%% Compile with: lualatex main_example.tex
+%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\usepackage{iftex}
-% glyphtounicode and \pdfgentounicode are pdfTeX primitives; lualatex (the
-% documented engine) errors on them, so only load them for a pdflatex build.
-\ifPDFTeX
-  \input{glyphtounicode}
-  \pdfgentounicode=1
-\fi
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+% Force the name and section headings to render in moderncv blue (color1).
+% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
+% copies (not aliases) the pre-scheme accent colour, so the name colours are
+% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
+% every name-style macro routes through, so this also works on moderncv 2.3.1
+% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+% Banking's awesome icon set renews \labelitemi as a FontAwesome circle whose
+% ToUnicode maps to U+1F7E4, so each bullet extracts as an emoji in the PDF
+% text layer that ATS parsers read. Use moderncv.cls's own text bullet instead.
+\renewcommand*{\labelitemi}{\strut\textcolor{color1}{\large\rmfamily\textbullet}}
 
-\usepackage[a4paper,margin=0.55in]{geometry}
+\usepackage[utf8]{inputenc}
+% pdflatex fallback only (the documented engine is lualatex, which skips this
+% branch). Without T1 font encoding pdflatex builds accented letters with
+% \accent, and the PDF text layer stores them decomposed - `e` + U+0300 rather
+% than U+00E8 - so an ATS keyword match on "Genève" fails while the page looks
+% right. moderncv 2.5 loads T1 itself under pdflatex; 2.3.1 (Debian/Ubuntu apt)
+% does not. \ifpdftex comes from iftex, which every moderncv version loads.
+\ifpdftex\usepackage[T1]{fontenc}\fi
+% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
+% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
+% \usepackage{hyperref} clashes with the class's own
+% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
+% through \PassOptionsToPackage instead, which is what removes that clash.
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={[YOUR_NAME] - CV},
+    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
+    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
+    % value here would win and open every CV in fullscreen presentation mode.
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
 
-\urlstyle{same}
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
-
-\titleformat{\section}{
-  \vspace{-5pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-3pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-9pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-9pt}
-}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-7pt}}
-
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% personal data
+\name{[First]}{[Last]}
+% If you have no address to list, DELETE this whole line. \address{}{}{} fails
+% with "There's no line here to end" on every moderncv version.
+\address{[Your Address, City, Country]}{}{}
+\phone[mobile]{[+XX XXXXXXXXXX]}
+\email{[your.email@example.com]}
+% Print the URLs as visible text: a hyperlink's target URL is not in the PDF text layer, so an ATS sees only the link text.
+% One URL per row: moderncv cannot wrap inside an \extrainfo item, so two real-length URLs on one line overflow the page.
+% No GitHub (or LinkedIn) profile? Delete its row and the \\ between the two rows.
+\extrainfo{\urlstyle{same}\begin{tabular}[t]{@{}c@{}}\href{[https://linkedin.com/in/your-profile]}{\nolinkurl{[https://linkedin.com/in/your-profile]}}\\\href{[https://github.com/your-username]}{\nolinkurl{[https://github.com/your-username]}}\end{tabular}}
 
 \begin{document}
 
-%----------HEADING----------
-\begin{center}
-    \textbf{\Huge \scshape Harshit Singh} \\ \vspace{1pt}
-    \small +91 9794986314 $|$ \href{mailto:harshitsingh2807@gmail.com}{\underline{harshitsingh2807@gmail.com}} $|$
-    \href{https://www.linkedin.com/in/harshitsinggh070/}{\underline{LinkedIn}} $|$
-    \href{https://github.com/harshitsingh070}{\underline{GitHub}} $|$
-    \href{https://leetcode.com/u/HarshitSingh070/}{\underline{LeetCode}} $|$
-    \href{https://harshitcodes.dev/}{\underline{Portfolio}}
-\end{center}
+\makecvtitle
 
-%-----------EDUCATION-----------
+% ============================================================
+%     PROFILE STATEMENT
+% ============================================================
+
+\vspace{6pt}
+\small{[Write a 3-5 line profile statement tailored to the role you're applying for. Focus on what makes you uniquely qualified. Example: "Data scientist with a PhD in [field] and X years of industry experience. Combines deep domain expertise in [domain] with strong applied machine learning and Python development skills. Experienced in developing end-to-end ML pipelines, from data ingestion to stakeholder-facing dashboards."]}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{[Skill Category 1]}: [Specific skills, frameworks, tools. Be concrete.]
+
+\item \textbf{[Skill Category 2]}: [Specific skills, frameworks, tools.]
+
+\item \textbf{[Skill Category 3]}: [Specific skills, frameworks, tools.]
+
+\item \textbf{[Skill Category 4]}: [Domain expertise, methods, approaches.]
+
+\item \textbf{[Skill Category 5]}: [Tools, platforms, software.]
+
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+\section{Professional Experience}
+\vspace{3pt}
+\begin{itemize}
+
+% --- Most Recent Role ---
+\item{\cventry{[YYYY-Present]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Achievement or responsibility 1 - be specific, use numbers where possible]}
+    \item {[Achievement or responsibility 2]}
+    \item {[Achievement or responsibility 3]}
+    \item {[Achievement or responsibility 4]}
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Previous Role ---
+\item{\cventry{[YYYY-YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Achievement or responsibility 1]}
+    \item {[Achievement or responsibility 2]}
+    \item {[Achievement or responsibility 3]}
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Earlier Role ---
+\item{\cventry{[YYYY-YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Achievement or responsibility 1]}
+    \item {[Achievement or responsibility 2]}
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Dronacharya Group of Institutions}{Greater Noida, India}
-      {Bachelor of Technology in Information Technology}{2023 -- 2027 (Expected)}
-  \resumeSubHeadingListEnd
+\vspace{1pt}
+\begin{itemize}
 
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{CS Fundamentals}{: Object-Oriented Design, Data Structures \& Algorithms, Complexity Analysis (Big-O), Operating Systems, DBMS --- 450+ problems solved (200+ Medium, 70+ Hard) on LeetCode/GeeksforGeeks} \\
-     \textbf{Languages}{: Java, Python, SQL} \\
-     \textbf{Distributed \& Backend Systems}{: REST API design, Spring Boot, Spring Security, JWT auth, JDBC, Multi-tier Service Architecture, Microservices} \\
-     \textbf{Databases}{: PostgreSQL (joins, indexing, query optimization), pgvector, Supabase} \\
-     \textbf{AI/ML \& Data}{: RAG, LLM APIs (OpenRouter, Groq), Embeddings (sentence-transformers), Vector Similarity Search} \\
-     \textbf{Testing \& Tooling}{: Git (branch, merge, PR/code review), JUnit, Postman, Docker, Unix/Linux CLI} \\
-     \textbf{Cloud}{: AWS fundamentals (IAM, EC2, S3) --- AWS Cloud Essentials certified} \\
-     \textbf{Other}{: React.js, HTML/CSS}
-    }}
- \end{itemize}
+\item{\cventry{[YYYY-YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
+Thesis: ``[Thesis Title].'' [Brief description of research focus.]
+}}
 
-%-----------OPEN SOURCE CONTRIBUTIONS-----------
-\section{Open Source Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Apache Wayang -- Open Source Contributor}{Mar. 2026 -- Present}
-      {Apache Software Foundation}{Remote}
-      \resumeItemListStart
-        \resumeItem{Designed and implemented a JDBC driver in Java (\href{https://github.com/apache/wayang/pull/719}{\underline{PR \#719}}) for a distributed, cross-platform data processing framework spanning multiple execution engines --- 2,438+ lines across 16 files, validated by 19 passing CI unit/integration tests}
-        \resumeItem{Authored API documentation (\href{https://github.com/apache/wayang/pull/722}{\underline{PR \#722, merged}}) covering SQL operations and integration with external tooling, and communicated design trade-offs through the project's iterative peer code review process}
-        \resumeItem{Diagnosed and fixed a non-deterministic native memory crash in the test suite (\href{https://github.com/apache/wayang/pull/781}{\underline{PR \#781, merged}}), tracing an unclosed JVM resource handle through an unfamiliar, large-scale distributed codebase under ambiguous initial symptoms}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+\vspace{3pt}
 
-%-----------PROJECTS-----------
-\section{Projects}
-    \resumeSubHeadingListStart
-       \resumeProjectHeading
-          {\textbf{MatchIQ -- Multi-Tier ATS Matching Platform} $|$ \href{https://github.com/harshitsingh070/MatchIQ}{\underline{GitHub}}}{Jul. 2026 -- Present}
-          \resumeItemListStart
-            \resumeItem{Architected a multi-tiered, distributed system spanning a React frontend, a Spring Boot 3.3 (Java 21) service layer, and a Python FastAPI RAG microservice, communicating over independent REST boundaries}
-            \resumeItem{Built a resume-JD matching pipeline: parsed PDFs with pdfplumber, generated 384-dim embeddings via sentence-transformers, and ranked candidates by cosine similarity through a pgvector ivfflat index}
-            \resumeItem{Designed multi-provider LLM fallback (OpenRouter, Groq) for fault tolerance, plus deterministic regex-based skill-gap analysis as a non-LLM fallback path}
-            \resumeItem{Implemented JWT-based auth with Spring Security and role-based REST APIs across Student, Recruiter, and Placement Cell dashboards, applying object-oriented design principles throughout the service layer}
-          \resumeItemListEnd
-       \resumeProjectHeading
-          {\textbf{Discipify -- Gamified Productivity Platform} $|$ \href{https://focusforge-frontend.vercel.app/}{\underline{Live}}}{Feb. 2026 -- Present}
-          \resumeItemListStart
-            \resumeItem{Designed and built 10+ REST APIs with JWT authentication and a secured admin panel, backed by indexed PostgreSQL queries serving live production traffic}
-            \resumeItem{Iterated on the codebase through Git branching and self-reviewed PRs in an agile, incremental development cycle}
-          \resumeItemListEnd
-       \resumeProjectHeading
-          {\textbf{Synthetic Media Detector} $|$ \emph{Machine Learning, Spring Boot, Docker} $|$ \href{https://github.com/harshitsingh070/synthetic-media-detector}{\underline{GitHub}}}{Aug. 2025}
-          \resumeItemListStart
-            \resumeItem{Built a microservices-based detection system, containerizing the Spring Boot backend and ML inference service independently with Docker for isolated, reproducible deployment}
-            \resumeItem{Exposed ML inference results to application-level consumers through a REST API layer}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
+\item{\cventry{[YYYY-YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
+[Brief description or key topics.]
+}}
 
-%-----------CERTIFICATIONS-----------
-\section{Certifications}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \href{https://www.credly.com/badges/38cd002e-76dc-41d1-b23c-c10fc8758a48/public_url}{\textbf{AWS Cloud Essentials Knowledge Badge}}, AWS \hfill 2026 \\
-     \href{https://mylearn.oracle.com/ou/learning-path/oracle-java-foundations/79726}{\textbf{Oracle Java Foundations}}, Oracle \hfill Aug. 2025 \\
-     \href{https://drive.google.com/file/d/1xkH43wcogyUBXyvWu2gKhCgePcCWStuo/view?usp=drive_link}{\textbf{SQL Essential Training}}, LinkedIn Learning \hfill Dec. 2025 \\
-     \href{https://pwskills.com/learn/certificate/d5a2bb88-7a27-4b13-8840-748ea46e820b/}{\textbf{Generative AI}}, Microsoft / PW Skills \hfill Mar. 2026 \\
-     \href{https://www.coursera.org/account/accomplishments/verify/ZW4ZQUPPUU04}{\textbf{Google AI Essentials}}, Google \hfill 2025 \\
-     \href{https://drive.google.com/file/d/1hjolAwcUW_S9hHsuH0KuQ13VvyQYnaRv/view?usp=drive_link}{\textbf{Networking Basics}}, Cisco \hfill 2025
-    }}
- \end{itemize}
+\end{itemize}
+
+% ============================================================
+%     LANGUAGES
+% ============================================================
+
+\section{Languages}
+\vspace{1pt}
+\begin{itemize}
+\item {[Language 1] (native), [Language 2] (fluent), [Language 3] (intermediate).}
+\end{itemize}
+
+% ============================================================
+%     PUBLICATIONS (optional)
+% ============================================================
+
+\section{Publications}
+\vspace{1pt}
+\begin{itemize}
+\item {[Author(s)] ([Year]). [Title]. [Journal/Conference]. \href{[DOI_URL]}{DOI link}}
+\end{itemize}
+
+% ============================================================
+%     HONORS AND AWARDS (optional)
+% ============================================================
+
+\section{Honors and Awards}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{[Award Name]} -- [Event/Organization] ([Year]).}
+\end{itemize}
+
+% ============================================================
+%     REFERENCES
+% ============================================================
+
+\section{References}
+\vspace{1pt}
+\begin{itemize}
+\item{Available upon request.}
+\end{itemize}
 
 \end{document}

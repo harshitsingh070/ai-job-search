@@ -39,6 +39,8 @@ just `bun`.
 bun run .agents/skills/wellfound-search/cli/src/cli.ts search --query "<role>" [flags]
 ```
 
+Query syntax: no phrase quoting or OR; the query is converted to a Wellfound role slug (lowercase, non-alphanumerics become hyphens).
+
 Flags:
 - `--query <text>` / `-q <text>` — **required.** A role, e.g. `"java developer"`. It is
   converted to Wellfound's role page `/role/r/java-developer`.

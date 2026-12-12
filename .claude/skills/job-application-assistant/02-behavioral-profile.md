@@ -14,6 +14,11 @@ Harshit's behavioral pattern, inferred from his project history and open-source 
 (including a root-cause hunt through an unfamiliar large-scale codebase), four self-built projects
 with one live in production, all achieved while a full-time student.
 
+## Core Behavioral Drives
+- **Ownership:** gravitates toward end-to-end responsibility, from design through deployment.
+- **Mastery through debugging:** persists on hard, non-deterministic problems until the root cause is proven.
+- **Shipping over theorizing:** prefers real users, merged PRs, and production systems over exercises.
+
 ## Strongest Behaviors
 - **Debugging persistence:** Root-caused a non-deterministic JVM native-memory crash in Apache Wayang by tracing resource cleanup through an unfamiliar codebase until the root cause was proven, rather than working around symptoms.
 - **Self-directed shipping:** Built and deployed complete systems (including a live product) and landed merged upstream contributions without external deadlines driving the work.
